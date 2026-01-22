@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Nusaii 💗</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#05050a;
+      --bg2:#090717;
+      --pink:#ff2dbd;
+      --pink2:#ff64d9;
+      --white:#f4f4ff;
+      --muted:rgba(244,244,255,.72);
+      --line:rgba(255,45,189,.22);
+      --glass:rgba(18, 12, 26, .55);
+      --shadow: 0 24px 80px rgba(0,0,0,.60);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--white);
+      background:
+        radial-gradient(1200px 900px at 50% 120%, rgba(255,45,189,.22), transparent 60%),
+        radial-gradient(900px 900px at 10% -10%, rgba(255,255,255,.06), transparent 55%),
+        radial-gradient(900px 900px at 90% 10%, rgba(255,255,255,.05), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    .stars, .stars2{
+      position:fixed; inset:0; pointer-events:none;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.20), transparent 60%),
+        radial-gradient(1px 1px at 20% 70%, rgba(255,255,255,.18), transparent 60%),
+        radial-gradient(1px 1px at 55% 30%, rgba(255,255,255,.15), transparent 60%),
+        radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.12), transparent 60%),
+        radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,.18), transparent 60%),
+        radial-gradient(1px 1px at 90% 85%, rgba(255,255,255,.12), transparent 60%);
+      opacity:.55;
+      filter: blur(.2px);
+    }
+    .stars2{
+      opacity:.25;
+      transform: scale(1.25);
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{
+      0%{ transform: translateY(0) scale(1.25); }
+      100%{ transform: translateY(26px) scale(1.25); }
+    }
+
+    .haze{
+      position:fixed; left:50%; bottom:-240px;
+      width:980px; height:580px;
+      transform:translateX(-50%);
+      background: radial-gradient(circle at 50% 35%, rgba(255,45,189,.24), rgba(255,45,189,.08) 45%, transparent 70%);
+      filter: blur(10px);
+      pointer-events:none;
+    }
+
+    .particles{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .p{
+      position:absolute;
+      font-size:14px;
+      opacity:0;
+      animation: rise var(--t) linear infinite;
+      filter: drop-shadow(0 10px 18px rgba(255,45,189,.18));
+    }
+    @keyframes rise{
+      0%{ transform: translate(var(--x), 110vh) scale(var(--s)); opacity:0; }
+      10%{ opacity:.22; }
+      70%{ opacity:.18; }
+      100%{ transform: translate(calc(var(--x) + var(--w)), -20vh) scale(var(--s)); opacity:0; }
+    }
+
+    .app{
+      position:relative;
+      height:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:24px;
+    }
+    .stage{
+      width:min(390px, 92vw);
+      height:min(760px, 92vh);
+      position:relative;
+    }
+
+    .view{
+      position:absolute; inset:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      opacity:0;
+      transform: translateY(12px) scale(.985);
+      pointer-events:none;
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .view.active{
+      opacity:1;
+      transform: translateY(0) scale(1);
+      pointer-events:auto;
+    }
+
+    .glass{
+      width:92%;
+      background: linear-gradient(180deg, rgba(18, 12, 26, .55), rgba(18,12,26,.35));
+      border:1px solid rgba(255,45,189,.22);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding:18px 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .glass::before{
+      content:"";
+      position:absolute; inset:-70px -70px auto -70px;
+      height:160px;
+      background: radial-gradient(circle at 45% 80%, rgba(255,45,189,.24), transparent 62%);
+      filter: blur(12px);
+    }
+
+    .badge{
+      width:118px; height:118px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      position:relative;
+      background: rgba(255,45,189,.08);
+      border:1px solid rgba(255,45,189,.22);
+      box-shadow: 0 0 0 10px rgba(255,45,189,.05), 0 0 46px rgba(255,45,189,.18);
+      animation: breathe 3.2s ease-in-out infinite;
+    }
+    @keyframes breathe{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-3px); }
+    }
+    .badge::after{
+      content:"";
+      position:absolute; inset:-16px;
+      border-radius:999px;
+      background: radial-gradient(circle, rgba(255,45,189,.18), transparent 62%);
+      filter: blur(8px);
+      z-index:-1;
+      opacity:.9;
+    }
+
+    .avatar{
+      width:66px; height:66px;
+      border-radius:999px;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+    .face{
+      width:58px; height:58px;
+      border-radius:999px;
+      background: radial-gradient(circle at 50% 35%, #fff, #fff 62%, #f6f6f6);
+      position:relative;
+    }
+    .face:before, .face:after{
+      content:"";
+      position:absolute; top:24px;
+      width:7px; height:7px; border-radius:999px;
+      background:#111; opacity:.82;
+    }
+    .face:before{ left:17px; }
+    .face:after{ right:17px; }
+    .blush{ position:absolute; top:33px; width:12px; height:7px; border-radius:999px; background: rgba(255,45,189,.35); }
+    .blush.l{ left:10px; } .blush.r{ right:10px; }
+    .smile{
+      position:absolute; top:33px; left:50%;
+      width:20px; height:10px;
+      border:2px solid transparent;
+      border-bottom-color:#111;
+      border-radius: 0 0 16px 16px;
+      transform: translateX(-50%);
+      opacity:.75;
+    }
+
+    .scriptTitle{
+      font-family:"Great Vibes", cursive;
+      font-size:48px;
+      line-height:1;
+      background: linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,100,217,.95));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 8px 30px rgba(255,45,189,.12);
+      margin-top:2px;
+      text-align:center;
+    }
+    .sub{
+      font-size:13px;
+      color: var(--muted);
+      text-align:center;
+      max-width:280px;
+      line-height:1.5;
+      margin-top:-6px;
+    }
+
+    .btn{
+      border:0;
+      border-radius:999px;
+      padding:14px 18px;
+      min-width:200px;
+      background: linear-gradient(90deg, rgba(255,45,189,.98), rgba(255,100,217,.98));
+      color:#0b0610;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow: 0 12px 40px rgba(255,45,189,.18);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      user-select:none;
+      position:relative;
+      overflow:hidden;
+      transform: translateZ(0);
+    }
+    .btn::after{
+      content:"";
+      position:absolute; inset:-40% -60%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      transform: rotate(12deg) translateX(-80%);
+      transition: transform .6s ease;
+      pointer-events:none;
+    }
+    .btn:hover::after{ transform: rotate(12deg) translateX(80%); }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+
+    .btn.secondary{
+      background: rgba(255,255,255,.06);
+      color: var(--white);
+      border:1px solid rgba(255,45,189,.20);
+      box-shadow:none;
+      font-weight:700;
+    }
+
+    .measureTitle{
+      margin:0;
+      font-size:13px;
+      font-weight:700;
+      color: rgba(244,244,255,.80);
+      text-align:center;
+      position:relative;
+      z-index:1;
+    }
+    .pct{
+      margin-top:10px;
+      font-size:34px;
+      font-weight:900;
+      text-align:center;
+      color: rgba(255,100,217,.98);
+      letter-spacing:.5px;
+      position:relative;
+      z-index:1;
+    }
+    .barWrap{
+      margin:12px 0 10px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      height:12px;
+      border-radius:999px;
+      overflow:hidden;
+      position:relative;
+      z-index:1;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(255,45,189,.98), rgba(255,100,217,.98));
+      border-radius:999px;
+      transition: width .12s linear;
+    }
+    .calc{
+      margin:0;
+      font-size:12px;
+      color: rgba(244,244,255,.60);
+      text-align:center;
+      position:relative;
+      z-index:1;
+    }
+    .warn{
+      margin-top:10px;
+      font-size:11px;
+      text-align:center;
+      color: rgba(255, 210, 120, .98);
+      display:none;
+      font-weight:900;
+      letter-spacing:.25px;
+      position:relative;
+      z-index:1;
+    }
+    .warn.show{ display:block; }
+
+    .sectionTitle{
+      font-family:"Great Vibes", cursive;
+      font-size:42px;
+      margin:0;
+      text-align:center;
+      color: rgba(255,255,255,.95);
+    }
+    .hint{
+      margin:-4px 0 8px;
+      font-size:12px;
+      color: rgba(244,244,255,.56);
+      text-align:center;
+    }
+    .list{
+      width:92%;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:6px;
+    }
+    .row{
+      width:100%;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,45,189,.15);
+      height:46px;
+      padding:0 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      user-select:none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      backdrop-filter: blur(8px);
+    }
+    .row:hover{ transform: translateY(-1px); }
+    .row:active{ transform: scale(.99); }
+    .row .miniHeart{ width:18px; height:18px; opacity:.85; }
+    .row.revealed{
+      justify-content:flex-start;
+      padding-left:16px;
+      background: rgba(255,45,189,.10);
+      border-color: rgba(255,45,189,.26);
+    }
+    .row .text{
+      display:none;
+      font-size:12.5px;
+      color: rgba(244,244,255,.90);
+      width:100%;
+    }
+    .row.revealed .miniHeart{ display:none; }
+    .row.revealed .text{ display:block; }
+
+    .noteTitle{
+      font-family:"Great Vibes", cursive;
+      font-size:44px;
+      margin:0 0 8px;
+      color: rgba(255,255,255,.95);
+      text-align:center;
+    }
+    .noteCard{
+      width:92%;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,220,242,.95), rgba(255,170,226,.95));
+      box-shadow: 0 30px 90px rgba(0,0,0,.45);
+      padding:16px 14px 18px;
+      color:#2a0a1f;
+      position:relative;
+      overflow:hidden;
+      transform: translateY(10px) scale(.99);
+      opacity:0;
+      transition: opacity .45s ease, transform .45s ease;
+    }
+    .noteCard.show{ opacity:1; transform: translateY(0) scale(1); }
+    .noteTop{ display:flex; justify-content:center; margin-bottom:10px; }
+    .noteHeart{ width:22px; height:22px; filter: drop-shadow(0 10px 22px rgba(255,45,189,.25)); }
+    .noteText{
+      font-size:13px;
+      line-height:1.6;
+      color: rgba(42,10,31,.85);
+      min-height:150px;
+      white-space:pre-wrap;
+    }
+
+    .ctaTitle{
+      font-family:"Great Vibes", cursive;
+      font-size:50px;
+      margin:0;
+      text-align:center;
+      color: rgba(255,255,255,.97);
+      text-shadow: 0 14px 55px rgba(255,45,189,.16);
+    }
+    .ctaSub{
+      margin:-6px 0 10px;
+      font-size:12.5px;
+      color: rgba(244,244,255,.62);
+      text-align:center;
+      max-width:300px;
+      line-height:1.45;
+    }
+    .ctaBox{
+      width:92%;
+      background: linear-gradient(180deg, rgba(18,12,26,.62), rgba(18,12,26,.40));
+      border:1px solid rgba(255,45,189,.20);
+      border-radius: 18px;
+      padding:18px 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .ctaBox::before{
+      content:"";
+      position:absolute; inset:-60px -60px auto -60px;
+      height:140px;
+      background: radial-gradient(circle at 50% 75%, rgba(255,45,189,.24), transparent 62%);
+      filter: blur(14px);
+    }
+    .ctaBtns{
+      position:relative;
+      width:100%;
+      height:130px;
+      margin-top:6px;
+    }
+    .btnSmall{ min-width:140px; padding:12px 16px; font-size:14px; }
+    #btn-yes{ position:absolute; left:14px; bottom:14px; }
+    #btn-no{ position:absolute; right:14px; bottom:14px; }
+
+    .toast{
+      width:92%;
+      border-radius: 16px;
+      padding:14px 14px;
+      background: rgba(255,45,189,.14);
+      border:1px solid rgba(255,45,189,.26);
+      text-align:center;
+      font-size:13px;
+      color: rgba(244,244,255,.92);
+      display:none;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{ display:block; }
+
+    .burstLayer{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .h{
+      position:absolute;
+      font-size:18px;
+      will-change: transform, opacity;
+      animation: floatUp 1.2s ease-out forwards;
+      filter: drop-shadow(0 10px 18px rgba(255,45,189,.20));
+      user-select:none;
+    }
+    @keyframes floatUp{
+      0%{ transform: translate(0,0) scale(.85); opacity:0; }
+      15%{ opacity:1; }
+      100%{ transform: translate(var(--dx), var(--dy)) scale(1.35); opacity:0; }
+    }
+
+    .footerTag{
+      position:absolute;
+      bottom:10px;
+      right:12px;
+      font-size:11px;
+      color: rgba(244,244,255,.28);
+      user-select:none;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none !important; transition:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="haze"></div>
+  <div class="particles" id="particles"></div>
+  <div class="burstLayer" id="burstLayer"></div>
+
+  <div class="app">
+    <div class="stage">
+
+      <!-- VIEW 1 -->
+      <section class="view active" id="view-home">
+        <div class="badge">
+          <div class="avatar">
+            <div class="face">
+              <span class="blush l"></span><span class="blush r"></span><span class="smile"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scriptTitle">Hey Nusaii</div>
+        <div class="sub">I made this little page just to remind you how special you are.</div>
+
+        <button class="btn" id="btn-open">Open My Heart 💗</button>
+
+        <div class="footerTag">Mifthah</div>
+      </section>
+
+      <!-- VIEW 2 -->
+      <section class="view" id="view-measure">
+        <div class="glass">
+          <h3 class="measureTitle">Measuring your cuteness...</h3>
+          <div class="pct" id="pct">0%</div>
+
+          <div class="barWrap"><div class="bar" id="bar"></div></div>
+
+          <p class="calc" id="calc">Calibrating heart sensors...</p>
+          <div class="warn" id="warn">⚠ WARNING: TOO CUTE TO HANDLE</div>
+        </div>
+
+        <button class="btn secondary" id="btn-next" style="margin-top:12px; display:none;">Continue</button>
+        <div class="footerTag">Mifthah</div>
+      </section>
+
+      <!-- VIEW 3 -->
+      <section class="view" id="view-reveal">
+        <div class="badge" style="width:104px;height:104px">
+          <div style="font-size:34px">💗</div>
+        </div>
+
+        <h2 class="sectionTitle">Just for you</h2>
+        <div class="hint">Tap each one to reveal</div>
+
+        <div class="list" id="list"></div>
+
+        <button class="btn" id="btn-more" style="margin-top:10px;">See more →</button>
+        <div class="footerTag">Mifthah</div>
+      </section>
+
+      <!-- VIEW 4 -->
+      <section class="view" id="view-note">
+        <h2 class="noteTitle">A little note for you</h2>
+
+        <div class="noteCard" id="noteCard">
+          <div class="noteTop">
+            <svg class="noteHeart" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21s-7-4.35-9.5-8.5C.62 9.16 2.1 6 5.7 6c1.86 0 3.18 1.02 4.02 2.06C10.56 7.02 11.88 6 13.74 6c3.6 0 5.08 3.16 3.2 6.5C19 16.65 12 21 12 21z"
+                    fill="rgba(255,45,189,.92)"/>
+            </svg>
+          </div>
+          <div class="noteText" id="noteText"></div>
+        </div>
+
+        <button class="btn" id="btn-to-final" style="margin-top:12px;">One more thing →</button>
+        <div class="footerTag">Mifthah</div>
+      </section>
+
+      <!-- VIEW 5 -->
+      <section class="view" id="view-final">
+        <div class="badge" style="width:104px;height:104px">
+          <div style="font-size:36px">💖</div>
+        </div>
+
+        <h1 class="ctaTitle">Nusaii, will you be mine?</h1>
+        <div class="ctaSub">If you click “Yes”, the screen will explode with hearts.</div>
+
+        <div class="toast" id="toast">Locked in. Forever. 💗</div>
+
+        <div class="ctaBox">
+          <div class="ctaBtns" id="ctaArea">
+            <button class="btn btnSmall" id="btn-yes">Yes 💗</button>
+            <button class="btn secondary btnSmall" id="btn-no">No</button>
+          </div>
+        </div>
+
+        <button class="btn secondary" id="btn-restart" style="margin-top:14px;">Restart</button>
+        <div class="footerTag">Mifthah</div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    const views = {
+      home: document.getElementById("view-home"),
+      measure: document.getElementById("view-measure"),
+      reveal: document.getElementById("view-reveal"),
+      note: document.getElementById("view-note"),
+      final: document.getElementById("view-final"),
+    };
+
+    const btnOpen = document.getElementById("btn-open");
+    const btnNext = document.getElementById("btn-next");
+    const btnMore = document.getElementById("btn-more");
+    const btnToFinal = document.getElementById("btn-to-final");
+    const btnRestart = document.getElementById("btn-restart");
+
+    const pctEl = document.getElementById("pct");
+    const barEl = document.getElementById("bar");
+    const warnEl = document.getElementById("warn");
+    const calcEl = document.getElementById("calc");
+
+    const listEl = document.getElementById("list");
+    const noteCard = document.getElementById("noteCard");
+    const noteTextEl = document.getElementById("noteText");
+
+    const btnYes = document.getElementById("btn-yes");
+    const btnNo = document.getElementById("btn-no");
+    const toast = document.getElementById("toast");
+    const ctaArea = document.getElementById("ctaArea");
+    const burstLayer = document.getElementById("burstLayer");
+    const particles = document.getElementById("particles");
+
+    const compliments = [
+      "Nusaii, you are the prettiest part of my day.",
+      "Your smile is my favorite view.",
+      "You make my life feel calm and warm.",
+      "You are beautiful inside and out.",
+      "I’m lucky I get to love you."
+    ];
+
+    const note =
+`Nusaii, I just want you to know this:
+
+You are not just my wife,
+you are my peace, my happiness, and my home.
+
+Even on the busy days,
+even on the hard days,
+your presence makes everything better.
+
+I love you. Always.`;
+
+    function show(viewKey){
+      Object.values(views).forEach(v => v.classList.remove("active"));
+      views[viewKey].classList.add("active");
+    }
+
+    function makeMiniHeartSVG(){
+      return `
+        <svg class="miniHeart" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 21s-7-4.35-9.5-8.5C.62 9.16 2.1 6 5.7 6c1.86 0 3.18 1.02 4.02 2.06C10.56 7.02 11.88 6 13.74 6c3.6 0 5.08 3.16 3.2 6.5C19 16.65 12 21 12 21z"
+                stroke="rgba(244,244,255,.72)" stroke-width="1.7" fill="rgba(255,255,255,0)"/>
+        </svg>
+      `;
+    }
+
+    function buildList(){
+      listEl.innerHTML = "";
+      compliments.forEach((text) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `${makeMiniHeartSVG()}<div class="text">${text}</div>`;
+        row.addEventListener("click", () => row.classList.toggle("revealed"));
+        listEl.appendChild(row);
+      });
+    }
+
+    function runMeasure(){
+      let pct = 0;
+      pctEl.textContent = "0%";
+      barEl.style.width = "0%";
+      warnEl.classList.remove("show");
+      calcEl.textContent = "Calibrating heart sensors...";
+      btnNext.style.display = "none";
+
+      const target = 120;
+      const timer = setInterval(() => {
+        const step = Math.floor(Math.random() * 5) + 2;
+        pct = Math.min(target, pct + step);
+
+        pctEl.textContent = pct + "%";
+        barEl.style.width = Math.min(100, pct) + "%";
+
+        if (pct >= 100) {
+          warnEl.classList.add("show");
+          calcEl.textContent = "Cuteness overload detected...";
+        }
+        if (pct >= target){
+          clearInterval(timer);
+          setTimeout(() => { btnNext.style.display = "inline-flex"; }, 480);
+        }
+      }, 80);
+    }
+
+    function typewriter(text, el, speed=18){
+      el.textContent = "";
+      let i = 0;
+      const t = setInterval(() => {
+        el.textContent += text[i] ?? "";
+        i++;
+        if (i >= text.length) clearInterval(t);
+      }, speed);
+    }
+
+    function startNote(){
+      noteCard.classList.remove("show");
+      noteTextEl.textContent = "";
+      setTimeout(() => {
+        noteCard.classList.add("show");
+        typewriter(note, noteTextEl, 18);
+      }, 240);
+    }
+
+    function burstHearts(centerX, centerY, count=42){
+      const emojis = ["💗","💖","💘","💕","💞"];
+      for (let i = 0; i < count; i++){
+        const span = document.createElement("span");
+        span.className = "h";
+        span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 110 + Math.random() * 220;
+        const dx = Math.cos(angle) * dist;
+        const dy = -Math.abs(Math.sin(angle) * dist) - (70 + Math.random()*160);
+
+        span.style.left = (centerX + (Math.random()*12 - 6)) + "px";
+        span.style.top  = (centerY + (Math.random()*12 - 6)) + "px";
+        span.style.setProperty("--dx", dx.toFixed(1) + "px");
+        span.style.setProperty("--dy", dy.toFixed(1) + "px");
+
+        burstLayer.appendChild(span);
+        span.addEventListener("animationend", () => span.remove());
+      }
+    }
+
+    function moveNoButton(){
+      const area = ctaArea.getBoundingClientRect();
+      const no = btnNo.getBoundingClientRect();
+      const yes = btnYes.getBoundingClientRect();
+
+      const pad = 10;
+      const maxX = area.width - no.width - pad;
+      const maxY = area.height - no.height - pad;
+
+      function overlapsYes(x, y){
+        const noRect = { left: area.left + x, top: area.top + y, right: area.left + x + no.width, bottom: area.top + y + no.height };
+        const yesRect = yes;
+        return !(noRect.right < yesRect.left || noRect.left > yesRect.right || noRect.bottom < yesRect.top || noRect.top > yesRect.bottom);
+      }
+
+      let x, y, tries = 0;
+      do{
+        x = pad + Math.random() * maxX;
+        y = pad + Math.random() * maxY;
+        tries++;
+      } while(overlapsYes(x,y) && tries < 12);
+
+      btnNo.style.left = x + "px";
+      btnNo.style.top = y + "px";
+      btnNo.style.right = "auto";
+      btnNo.style.bottom = "auto";
+    }
+
+    function spawnParticles(){
+      const hearts = ["💗","💖","💕","💞"];
+      for (let i=0;i<18;i++){
+        const s = document.createElement("span");
+        s.className = "p";
+        s.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+
+        const x = Math.random()*100;
+        const drift = (Math.random()*18 - 9) + "vw";
+        const scale = (0.7 + Math.random()*0.8).toFixed(2);
+        const t = (10 + Math.random()*10).toFixed(2) + "s";
+        const delay = (-Math.random()*12).toFixed(2) + "s";
+
+        s.style.setProperty("--x", x + "vw");
+        s.style.setProperty("--w", drift);
+        s.style.setProperty("--s", scale);
+        s.style.setProperty("--t", t);
+        s.style.animationDelay = delay;
+
+        particles.appendChild(s);
+      }
+    }
+
+    btnOpen.addEventListener("click", () => { show("measure"); runMeasure(); });
+    btnNext.addEventListener("click", () => { buildList(); show("reveal"); });
+    btnMore.addEventListener("click", () => { show("note"); startNote(); });
+    btnToFinal.addEventListener("click", () => {
+      show("final");
+      toast.classList.remove("show");
+      btnNo.style.left = "";
+      btnNo.style.top = "";
+      btnNo.style.right = "14px";
+      btnNo.style.bottom = "14px";
+    });
+
+    btnYes.addEventListener("click", (e) => {
+      toast.classList.add("show");
+      const r = e.currentTarget.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const cy = r.top + r.height/2;
+      burstHearts(cx, cy, 48);
+      setTimeout(() => burstHearts(cx + 10, cy - 10, 28), 120);
+      setTimeout(() => burstHearts(cx - 10, cy - 20, 24), 240);
+    });
+
+    btnNo.addEventListener("mouseenter", moveNoButton);
+    btnNo.addEventListener("mousedown", (e) => { e.preventDefault(); moveNoButton(); });
+    btnNo.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
+
+    btnRestart.addEventListener("click", () => { show("home"); });
+
+    spawnParticles();
+  </script>
+</body>
+</html>
